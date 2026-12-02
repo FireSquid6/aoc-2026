@@ -19,6 +19,6 @@ for (const line of input.split("\n")) {
 
 const sortedKeys = map.keys().toArray();
 
-sortedKeys.sort((a, b) => map.get(b)! - map.get(a)!);
+sortedKeys.sort((a, b) => map.get(a)! - map.get(b)!);
 
 console.log(sortedKeys[0]! * sortedKeys[1]! * sortedKeys[2]!)
