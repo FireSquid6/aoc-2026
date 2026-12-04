@@ -21,6 +21,7 @@ for (let y = 0; y < height; y++) {
 
 
 console.log(treeLocations.length);
+const treeSet = new Set<string>();
 let n = 0;
 for (let i = 0; i < treeLocations.length; i++) {
   for (let j = 0; j < treeLocations.length; j++) {
@@ -69,7 +70,11 @@ for (let i = 0; i < treeLocations.length; i++) {
         && topLeft.distanceSquared(topRight) === dist
         && topRight.distanceSquared(bottomRight) === dist
            ) {
-             console.log(`Square discovered: [${topLeft.toString()}], [${topRight.toString()}], [${bottomLeft.toString()}], [${bottomRight.toString()}]`);
+             const key = `[${topLeft.toString()}], [${topRight.toString()}], [${bottomLeft.toString()}], [${bottomRight.toString()}]`;
+             if (!treeSet.has(key)) {
+               console.log(`Found tree: ${key}`);
+               treeSet.add(key);
+             }
            }
         n++;
       }
@@ -77,4 +82,4 @@ for (let i = 0; i < treeLocations.length; i++) {
   }
 }
 
-console.log(n);
+console.log(treeSet.size);
